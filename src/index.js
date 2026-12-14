@@ -1,5 +1,5 @@
 const LANGS = new Set(['pt', 'en', 'es']);
-const ASSET_VERSION = '20261109-radar-report-cepea';
+const ASSET_VERSION = '20261214-radar-outubro-2026';
 const GOOGLE_ANALYTICS_ID = 'G-0E2FLEYP1B';
 const ARTICLE_142_PDF = '/assets/biblioteca/a-hora-do-ovo-142-lohmann.pdf';
 
@@ -853,7 +853,7 @@ function marketReportBlock(selectedLang = 'pt') {
   const pages = MARKET_REPORT.pages.map((page) => ({ ...page, src: `${page.src}?v=${ASSET_VERSION}` }));
   const image = pages[0].src;
   const total = pages.length;
-  const slides = pages.map((page, index) => `<figure class="report-slide" data-report-slide="${index}" aria-label="${h(nav.page)} ${index + 1} ${h(nav.of)} ${total}"><img src="${h(page.src)}" alt="${h(page.alt)}" width="1600" height="2128"${index ? ' loading="lazy"' : ''}></figure>`).join('');
+  const slides = pages.map((page, index) => `<figure class="report-slide" data-report-slide="${index}" aria-label="${h(nav.page)} ${index + 1} ${h(nav.of)} ${total}"><img src="${h(page.src)}" alt="${h(page.alt)}" width="${page.width}" height="${page.height}"${index ? ' loading="lazy"' : ''}></figure>`).join('');
   const dots = pages.map((page, index) => `<button type="button" class="report-slider-dot" data-report-dot="${index}" aria-label="${h(nav.page)} ${index + 1}"${index ? '' : ' aria-current="true"'}></button>`).join('');
   return `<section class="market-report-section"><div class="market-report-copy"><p class="eyebrow">${h(labels.eyebrow)}</p><h2>${h(labels.title)}</h2><p class="market-report-edition">${h(nav.edition)}: <strong>${h(MARKET_REPORT.edition[selectedLang] || MARKET_REPORT.edition.pt)}</strong></p><p>${h(labels.text)}</p><div class="market-report-actions"><a class="button primary" href="${h(pdf)}" download="${h(MARKET_REPORT.downloadName)}">${h(labels.button)}</a><button class="button ghost report-share-native" type="button" data-share-image="${h(image)}">${h(labels.share)}</button></div><div class="report-share-buttons" data-share-image="${h(image)}"><a class="report-share-button report-share-whatsapp" href="#" data-share-channel="whatsapp">${h(labels.whatsapp)}</a><a class="report-share-button report-share-email" href="#" data-share-channel="email">${h(labels.email)}</a><a class="report-share-button report-share-instagram" href="${h(image)}" download="relatorio-mensal-lohmann-pagina-1.jpg" data-share-channel="instagram">${h(labels.instagram)}</a></div></div><div class="market-report-viewer report-slider" data-report-slider><div class="report-slider-frame"><div class="report-slider-track" data-report-track tabindex="0" aria-roledescription="carousel" aria-label="${h(labels.title)}">${slides}</div></div><div class="report-slider-bar"><div class="report-slider-pager"><button type="button" class="report-slider-arrow report-slider-prev" data-report-prev aria-label="${h(nav.prev)}" disabled><span aria-hidden="true">‹</span></button><span class="report-slider-count" aria-live="polite">${h(nav.page)} <strong data-report-current>1</strong> ${h(nav.of)} ${total}</span><button type="button" class="report-slider-arrow report-slider-next" data-report-next aria-label="${h(nav.next)}"><span aria-hidden="true">›</span></button></div><div class="report-slider-dots">${dots}</div></div></div></section>`;
 }
@@ -861,13 +861,13 @@ function marketReportBlock(selectedLang = 'pt') {
 // Relatório mensal exibido no Radar de Mercado. Para atualizar o mês:
 // 1) troque public/assets/biblioteca/relatorio-mensal-plantel-poedeiras.pdf
 // 2) troque as imagens das páginas em public/assets/radar-report-mensal-p1.jpg, -p2.jpg...
-// 3) ajuste "edition" abaixo e altere ASSET_VERSION no topo do arquivo.
+// 3) ajuste "edition", "downloadName" e o tamanho (width/height) de cada página abaixo e altere ASSET_VERSION no topo do arquivo.
 const MARKET_REPORT = {
-  edition: { pt: 'Setembro/2026', en: 'September 2026', es: 'Septiembre/2026' },
-  downloadName: 'Lohmann-Relatorio-Mensal-Setembro-2026.pdf',
+  edition: { pt: 'Outubro/2026', en: 'October 2026', es: 'Octubre/2026' },
+  downloadName: 'Lohmann-Relatorio-Mensal-Outubro-2026.pdf',
   pages: [
-    { src: '/assets/radar-report-mensal-p1.jpg', alt: 'Panorama da produção de ovos comerciais no Brasil – setembro/2026: total alojado e alojamento por tipo de linhagem' },
-    { src: '/assets/radar-report-mensal-p2.jpg', alt: 'Plantel nacional – setembro/2026: acumulado do ano, evolução mensal dos alojamentos e variação por região' },
+    { src: '/assets/radar-report-mensal-p1.jpg', width: 1122, height: 1402, alt: 'Panorama da produção de ovos comerciais no Brasil – outubro/2026: 13.227.594 pintos de postura alojados, por tipo de linhagem' },
+    { src: '/assets/radar-report-mensal-p2.jpg', width: 1087, height: 1446, alt: 'Plantel nacional – outubro/2026: acumulado jan–out, evolução mensal dos alojamentos e variação por região' },
   ],
 };
 
